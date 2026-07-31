@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>arafat-memories</title>
-  <meta name="description" content="arafat-memories — простой личный фотоальбом. Загрузите фото, сохраняйте и просматривайте на телефоне." />
+  <meta name="description" content="arafat-memories — личный фото и видео альбом. Загрузите фото/видео, сохраняйте и просматривайте на телефоне." />
   <style>
     :root{
       --bg:#0b1020;
@@ -103,7 +103,7 @@
       transition:transform .25s, box-shadow .25s, opacity .28s;
       cursor:zoom-in;
     }
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center}
+    .thumb img, .thumb video{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center}
     .thumb:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
     .thumb .meta{
       position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:999px;font-size:0.82rem;color:var(--text)
@@ -123,7 +123,8 @@
       max-width:100%;max-height:100%;border-radius:12px;overflow:hidden;position:relative;background:#000;
       display:flex;align-items:center;justify-content:center;
     }
-    .viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+    .viewer img, .viewer video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+    .viewer video{background:#000}
     .viewer .nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:18px;pointer-events:none}
     .nav button{pointer-events:auto}
 
@@ -137,7 +138,7 @@
     /* animations and media */
     @media (prefers-reduced-motion: no-preference){
       .thumb{transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s}
-      .viewer img{animation:fadeIn .38s ease}
+      .viewer img, .viewer video{animation:fadeIn .38s ease}
       @keyframes fadeIn{from{opacity:.3;transform:scale(.98)} to{opacity:1;transform:scale(1)}}
     }
 
@@ -159,13 +160,13 @@
         <div class="logo" aria-hidden="true">AM</div>
         <div>
           <div class="title">arafat-memories</div>
-          <div class="subtitle">Фотоальбом — сохраняй и смотри воспоминания</div>
+          <div class="subtitle">Фото и видео альбом — сохраняй и смотри воспоминания</div>
         </div>
       </div>
 
       <div class="controls" role="toolbar" aria-label="Controls">
         <button id="importBtn" class="btn small">Загрузить</button>
-        <input id="fileInput" type="file" accept="image/*" multiple style="display:none" />
+        <input id="fileInput" type="file" accept="image/*,video/*" multiple style="display:none" />
         <button id="downloadAll" class="btn small">Скачать всё</button>
         <button id="clearAll" class="btn small">Удалить всё</button>
       </div>
@@ -173,7 +174,7 @@
 
     <div id="dropzone" class="dropzone" aria-label="Dropzone">
       <div style="flex:1">
-        <div style="font-weight:700">Перетащите фото сюда или нажмите «Загрузить»</div>
+        <div style="font-weight:700">Перетащите фото или видео сюда или нажмите «Загрузить»</div>
         <div class="dz-text muted">Поддерживается drag&drop, вставка из буфера (Ctrl+V) и обычный выбор файлов</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -184,7 +185,7 @@
     <section aria-labelledby="galleryTitle">
       <h2 id="galleryTitle" style="margin:6px 0 10px 0">Галерея</h2>
       <div id="gallery" class="gallery" role="list"></div>
-      <div id="empty" class="empty muted" style="display:none">Галерея пуста — добавьте фото</div>
+      <div id="empty" class="empty muted" style="display:none">Галерея пуста — добавьте фото или видео</div>
     </section>
 
     <footer>
@@ -203,7 +204,11 @@
         <button id="prevBtn" class="btn">◀</button>
         <button id="nextBtn" class="btn">▶</button>
       </div>
-      <img id="viewImg" src="" alt="Фото" />
+
+      <!-- Both elements exist; we toggle visibility depending on type -->
+      <img id="viewImg" src="" alt="Медиа" style="display:none" />
+      <video id="viewVideo" controls playsinline style="display:none;background:#000"></video>
+
       <div class="bottombar">
         <button id="downloadBtn" class="btn">Скачать</button>
         <button id="shareBtn" class="btn">Поделиться</button>
@@ -213,9 +218,9 @@
   </div>
 
   <script>
-    // Простая обёртка для IndexedDB
+    // IndexedDB setup (single store for images and videos)
     const DB_NAME = 'am-db';
-    const STORE = 'photos';
+    const STORE = 'media';
     let dbPromise = null;
 
     function openDB(){
@@ -228,20 +233,17 @@
             db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
           }
         };
-        req.onsuccess = e => {
-          dbPromise = e.target.result;
-          res(dbPromise);
-        };
+        req.onsuccess = e => { dbPromise = e.target.result; res(dbPromise); };
         req.onerror = e => rej(e.target.error);
       });
     }
 
-    async function addImageFile(file){
+    async function addFileToDB(file){
       const db = await openDB();
       return new Promise((res, rej) => {
         const tx = db.transaction(STORE, 'readwrite');
         const store = tx.objectStore(STORE);
-        const item = { blob: file, name: file.name || ('photo_' + Date.now()), created: Date.now() };
+        const item = { blob: file, name: file.name || ('media_' + Date.now()), created: Date.now(), type: file.type || '' };
         const req = store.add(item);
         req.onsuccess = () => res(req.result);
         req.onerror = e => rej(e.target.error);
@@ -292,7 +294,7 @@
       });
     }
 
-    // UI
+    // UI elements
     const fileInput = document.getElementById('fileInput');
     const importBtn = document.getElementById('importBtn');
     const dropzone = document.getElementById('dropzone');
@@ -301,6 +303,7 @@
     const yearSpan = document.getElementById('year');
     const modal = document.getElementById('modal');
     const viewImg = document.getElementById('viewImg');
+    const viewVideo = document.getElementById('viewVideo');
     const closeModal = document.getElementById('closeModal');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -309,8 +312,11 @@
     const shareBtn = document.getElementById('shareBtn');
     const downloadAllBtn = document.getElementById('downloadAll');
     const clearAllBtn = document.getElementById('clearAll');
+
     let items = []; // loaded items
     let currentIndex = -1;
+    let currentList = [];
+    let currentObjectURL = null;
 
     yearSpan.textContent = new Date().getFullYear();
 
@@ -330,30 +336,28 @@
     });
     dropzone.addEventListener('drop', async e => {
       const dt = e.dataTransfer;
-      const files = Array.from(dt.files || []).filter(f => f.type.startsWith('image/'));
+      const files = Array.from(dt.files || []).filter(f => (f.type && (f.type.startsWith('image/') || f.type.startsWith('video/'))));
       await handleFiles(files);
     });
 
-    // paste
+    // paste (supports images and potentially video files copied as files)
     window.addEventListener('paste', async e => {
-      const items = Array.from(e.clipboardData.items || []);
-      const files = items.map(i => i.getAsFile()).filter(Boolean).filter(f => f.type && f.type.startsWith('image/'));
+      const itemsArr = Array.from(e.clipboardData.items || []);
+      const files = itemsArr.map(i => i.getAsFile()).filter(Boolean).filter(f => f.type && (f.type.startsWith('image/') || f.type.startsWith('video/')));
       if(files.length) await handleFiles(files);
     });
 
-    // help
     document.getElementById('pasteHelp').addEventListener('click', () => {
-      alert('Вы можете вставить изображение из буфера (Ctrl+V / Вставить) или перетащить фото сюда, либо нажать Загрузить и выбрать файлы.');
+      alert('Вы можете вставить изображение или видео из буфера (Ctrl+V / Вставить), перетащить сюда файл или нажать "Загрузить" и выбрать файлы.');
     });
 
     async function handleFiles(files){
       if(!files.length) return;
       for(const f of files){
-        // convert to blob if image dataURI? we already have File
-        await addImageFile(f);
+        // For very large videos, browser may limit IndexedDB size — consider server upload if needed.
+        await addFileToDB(f);
       }
       await reload();
-      // subtle animation: focus on last added
       gallery.lastElementChild?.scrollIntoView({behavior:'smooth', block:'center'});
     }
 
@@ -371,41 +375,65 @@
       } else {
         empty.style.display = 'none';
       }
+      // show newest first
       items.sort((a,b)=>b.created - a.created);
-      items.forEach((it, idx) => {
+      items.forEach((it) => {
         const url = URL.createObjectURL(it.blob);
         const el = document.createElement('div');
         el.className = 'thumb';
         el.setAttribute('role','listitem');
-        el.innerHTML = `
-          <img src="${url}" alt="${escapeHtml(it.name)}" loading="lazy" />
-          <div class="meta">${new Date(it.created).toLocaleString()}</div>
-          <div class="actions">
-            <button class="icon-btn" data-action="view" title="Открыть">🔍</button>
-            <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
-            <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
-          </div>
-        `;
-        // click handlers
+
+        // differentiate image / video
+        if(it.type && it.type.startsWith('video/')){
+          el.innerHTML = `
+            <video src="${url}" muted playsinline preload="metadata"></video>
+            <div class="meta">${new Date(it.created).toLocaleString()}</div>
+            <div class="actions">
+              <button class="icon-btn" data-action="view" title="Открыть">▶</button>
+              <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
+              <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
+            </div>
+          `;
+        } else {
+          el.innerHTML = `
+            <img src="${url}" alt="${escapeHtml(it.name)}" loading="lazy" />
+            <div class="meta">${new Date(it.created).toLocaleString()}</div>
+            <div class="actions">
+              <button class="icon-btn" data-action="view" title="Открыть">🔍</button>
+              <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
+              <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
+            </div>
+          `;
+        }
+
+        // handlers
         el.querySelector('[data-action="view"]').addEventListener('click', () => openViewerById(it.id));
         el.querySelector('[data-action="download"]').addEventListener('click', () => downloadItem(it.id));
         el.querySelector('[data-action="delete"]').addEventListener('click', async () => {
-          if(confirm('Удалить это фото?')){ await delById(it.id); await reload(); }
+          if(confirm('Удалить этот файл?')){ await delById(it.id); await reload(); }
         });
-        // click on thumb image opens viewer
-        el.querySelector('img').addEventListener('click', () => openViewerById(it.id));
+
+        const mediaEl = el.querySelector('img') || el.querySelector('video');
+        if(mediaEl){
+          mediaEl.addEventListener('click', () => openViewerById(it.id));
+        }
+
         gallery.appendChild(el);
+
+        // revoke URL after a while to free memory (thumbnails still displayed because src kept)
+        setTimeout(()=> URL.revokeObjectURL(url), 60000);
       });
     }
 
     function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
-    // viewer logic
+    // viewer logic (handles both image and video)
     async function openViewerById(id){
       const list = items.slice().sort((a,b)=>b.created-a.created);
       currentIndex = list.findIndex(i => i.id === id);
       if(currentIndex === -1) return;
-      await showAtIndex(list, currentIndex);
+      currentList = list;
+      await showAtIndex(currentList, currentIndex);
       modal.classList.add('open');
       modal.setAttribute('aria-hidden','false');
     }
@@ -413,24 +441,49 @@
     async function showAtIndex(list, idx){
       const item = list[idx];
       if(!item) return;
+      // revoke previous objectURL
+      if(currentObjectURL){ URL.revokeObjectURL(currentObjectURL); currentObjectURL = null; }
       const blob = item.blob;
       const url = URL.createObjectURL(blob);
-      viewImg.src = url;
-      viewImg.dataset.id = item.id;
-      currentList = list;
+      currentObjectURL = url;
+      viewImg.style.display = 'none';
+      viewVideo.style.display = 'none';
+      viewImg.src = '';
+      viewVideo.pause();
+      viewVideo.removeAttribute('src');
+
+      if(item.type && item.type.startsWith('video/')){
+        viewVideo.src = url;
+        viewVideo.style.display = '';
+        viewVideo.currentTime = 0;
+        // autoplay on open for convenience (muted autoplay allowed on many browsers), do not force sound
+        viewVideo.muted = false;
+        viewVideo.play().catch(()=>{ /* play may be blocked; user can press play */ });
+        viewVideo.dataset.id = item.id;
+      } else {
+        viewImg.src = url;
+        viewImg.style.display = '';
+        viewImg.dataset.id = item.id;
+      }
     }
 
     closeModal.addEventListener('click', closeViewer);
     modal.addEventListener('click', e => { if(e.target === modal) closeViewer(); });
-    function closeViewer(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); viewImg.src=''; currentIndex=-1; }
+    function closeViewer(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); 
+      viewImg.src=''; 
+      if(viewVideo){
+        try{ viewVideo.pause(); viewVideo.removeAttribute('src'); } catch(e){}
+      }
+      if(currentObjectURL){ URL.revokeObjectURL(currentObjectURL); currentObjectURL=null; }
+      currentIndex=-1; 
+    }
 
     prevBtn.addEventListener('click', () => navigate(-1));
     nextBtn.addEventListener('click', () => navigate(1));
     function navigate(dir){
       if(currentIndex === -1) return;
-      const list = items.slice().sort((a,b)=>b.created-a.created);
-      currentIndex = (currentIndex + dir + list.length) % list.length;
-      showAtIndex(list, currentIndex);
+      currentIndex = (currentIndex + dir + currentList.length) % currentList.length;
+      showAtIndex(currentList, currentIndex);
     }
 
     // keyboard
@@ -442,14 +495,16 @@
       }
     });
 
-    // touch swipe
+    // touch swipe for image/video container
     let touchStartX = 0;
-    viewImg.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-    viewImg.addEventListener('touchend', e => {
-      const dx = (e.changedTouches[0].clientX - touchStartX);
-      if(Math.abs(dx) > 40){
-        navigate(dx > 0 ? -1 : 1);
-      }
+    [viewImg, viewVideo].forEach(el => {
+      el.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+      el.addEventListener('touchend', e => {
+        const dx = (e.changedTouches[0].clientX - touchStartX);
+        if(Math.abs(dx) > 40){
+          navigate(dx > 0 ? -1 : 1);
+        }
+      });
     });
 
     // download single
@@ -460,40 +515,44 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = it.name || ('photo_'+it.id+'.jpg');
+      // try to preserve extension from name; if none, fallback to jpg/mp4
+      let filename = it.name || ('media_' + it.id);
+      if(!/\./.test(filename)){
+        const ext = (it.type && it.type.startsWith('video/')) ? '.mp4' : '.jpg';
+        filename += ext;
+      }
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
     }
 
-    // modal download / share / delete
+    // modal actions
     downloadBtn.addEventListener('click', () => {
-      const id = parseInt(viewImg.dataset.id);
+      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
       if(!isNaN(id)) downloadItem(id);
     });
     deleteBtn.addEventListener('click', async () => {
-      const id = parseInt(viewImg.dataset.id);
+      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
       if(isNaN(id)) return;
-      if(confirm('Удалить это фото?')){
+      if(confirm('Удалить этот файл?')){
         await delById(id);
         await reload();
         closeViewer();
       }
     });
     shareBtn.addEventListener('click', async () => {
-      const id = parseInt(viewImg.dataset.id);
+      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
       if(isNaN(id)) return;
       const it = await getById(id);
       if(!it) return;
-      // try Web Share API
       try {
-        const file = new File([it.blob], it.name || 'photo.jpg', { type: it.blob.type || 'image/jpeg' });
+        const file = new File([it.blob], it.name || (it.type && it.type.startsWith('video/') ? 'video.mp4' : 'image.jpg'), { type: it.blob.type || '' });
         if(navigator.canShare && navigator.canShare({ files: [file] })){
-          await navigator.share({ files: [file], title: 'arafat-memories', text: 'Фото из arafat-memories' });
+          await navigator.share({ files: [file], title: 'arafat-memories', text: 'Медиа из arafat-memories' });
         } else if(navigator.share){
-          // fallback: share url blob is not allowed, so just share text
-          await navigator.share({ title: 'arafat-memories', text: 'Фото сохранено в arafat-memories' });
+          await navigator.share({ title: 'arafat-memories', text: 'Медиа сохранено в arafat-memories' });
         } else {
           alert('Поделиться не поддерживается в этом браузере. Используйте скачивание.');
         }
@@ -503,27 +562,32 @@
       }
     });
 
-    // download all (simple sequential download)
+    // download all (sequential)
     downloadAllBtn.addEventListener('click', async () => {
-      if(!items || items.length===0){ alert('Нет фото для скачивания'); return; }
-      if(!confirm('Скачать все фото по очереди? (будут загружаться по одному)')) return;
+      if(!items || items.length===0){ alert('Нет файлов для скачивания'); return; }
+      if(!confirm('Скачать все файлы по очереди? (будут загружаться по одному)')) return;
       const list = items.slice().sort((a,b)=>b.created-a.created);
       for(const it of list){
         await new Promise(r => {
           const url = URL.createObjectURL(it.blob);
           const a = document.createElement('a');
-          a.href = url; a.download = it.name || ('photo_'+it.id+'.jpg');
+          let filename = it.name || ('media_' + it.id);
+          if(!/\./.test(filename)){
+            const ext = (it.type && it.type.startsWith('video/')) ? '.mp4' : '.jpg';
+            filename += ext;
+          }
+          a.href = url; a.download = filename;
           document.body.appendChild(a);
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
-          setTimeout(r, 400); // небольшая пауза чтобы браузер успел
+          setTimeout(r, 400);
         });
       }
     });
 
     clearAllBtn.addEventListener('click', async () => {
-      if(!confirm('Удалить все фото навсегда из этого браузера?')) return;
+      if(!confirm('Удалить все файлы навсегда из этого браузера?')) return;
       await clearAll();
       await reload();
     });
@@ -531,12 +595,12 @@
     // initial load
     reload();
 
-    /* Utility: for demo convenience, user may paste images from chat or phone.
-       Note: если вы хотите автоматически добавить изображения, просто перетащите их сюда или нажмите "Загрузить" и выберите файлы. */
+    // Notes & limitations:
+    // - Videos are stored in IndexedDB like images; very large videos may exhaust browser storage or be slow.
+    // - For long-term/multi-device storage consider adding server upload (Firebase/Supabase/etc.) or ZIP export.
+    // - Web Share API for files works only on supporting platforms (mobile browsers, some desktop).
+    // - If a browser blocks autoplay, user can press Play in the viewer.
 
-    // Accessibility: focus trap not necessary for simple modal, but ensure close on Escape already added.
-
-    // END
   </script>
 </body>
 </html>
