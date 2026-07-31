@@ -1,583 +1,542 @@
-<!DOCTYPE html><html lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Gallery - arafat-memories</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "tertiary-fixed-dim": "#c8c6c2",
-                        "primary": "#000000",
-                        "primary-fixed": "#e5e2e1",
-                        "on-tertiary-container": "#848480",
-                        "secondary-fixed-dim": "#e9c349",
-                        "on-secondary-fixed": "#241a00",
-                        "inverse-on-surface": "#f2f0f0",
-                        "on-tertiary-fixed-variant": "#474744",
-                        "error-container": "#ffdad6",
-                        "outline-variant": "#c4c7c7",
-                        "tertiary": "#000000",
-                        "on-primary": "#ffffff",
-                        "on-primary-fixed": "#1c1b1b",
-                        "secondary": "#735c00",
-                        "surface-container-highest": "#e3e2e2",
-                        "on-error-container": "#93000a",
-                        "inverse-primary": "#c8c6c5",
-                        "on-background": "#1b1c1c",
-                        "surface": "#fbf9f9",
-                        "background": "#fbf9f9",
-                        "tertiary-container": "#1b1c19",
-                        "tertiary-fixed": "#e4e2dd",
-                        "on-tertiary-fixed": "#1b1c19",
-                        "surface-dim": "#dbdad9",
-                        "inverse-surface": "#303031",
-                        "on-secondary-container": "#745c00",
-                        "secondary-fixed": "#ffe088",
-                        "surface-bright": "#fbf9f9",
-                        "secondary-container": "#fed65b",
-                        "surface-container-low": "#f5f3f3",
-                        "surface-container-high": "#e9e8e7",
-                        "outline": "#747878",
-                        "primary-fixed-dim": "#c8c6c5",
-                        "on-primary-fixed-variant": "#474746",
-                        "surface-tint": "#5f5e5e",
-                        "on-tertiary": "#ffffff",
-                        "error": "#ba1a1a",
-                        "on-primary-container": "#858383",
-                        "on-secondary-fixed-variant": "#574500",
-                        "on-secondary": "#ffffff",
-                        "on-surface": "#1b1c1c",
-                        "surface-container": "#efeded",
-                        "on-surface-variant": "#444748",
-                        "surface-variant": "#e3e2e2",
-                        "on-error": "#ffffff",
-                        "primary-container": "#1c1b1b",
-                        "surface-container-lowest": "#ffffff"
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    spacing: {
-                        "grid-columns": "12",
-                        "base": "8px",
-                        "margin-desktop": "64px",
-                        "gutter": "24px",
-                        "margin-mobile": "16px"
-                    },
-                    fontFamily: {
-                        "headline-lg": ["Playfair Display"],
-                        "display-lg": ["Playfair Display"],
-                        "headline-lg-mobile": ["Playfair Display"],
-                        "body-md": ["Manrope"],
-                        "label-sm": ["Manrope"]
-                    },
-                    fontSize: {
-                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
-                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
-                        "headline-lg-mobile": ["28px", { lineHeight: "1.2", fontWeight: "600" }],
-                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
-                        "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .masonry {
-            column-count: 1;
-            column-gap: 16px;
-        }
-        @media (min-width: 640px) { .masonry { column-count: 2; } }
-        @media (min-width: 1024px) { .masonry { column-count: 3; } }
-        @media (min-width: 1280px) { .masonry { column-count: 4; } }
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 16px;
-        }
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>arafat-memories</title>
+  <meta name="description" content="arafat-memories — простой личный фотоальбом. Загрузите фото, сохраняйте и просматривайте на телефоне." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --accent:#7c3aed;
+      --accent-2:#06b6d4;
+      --muted:#9aa9bf;
+      --text:#eef7ff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --gap:16px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071028 0%, #071427 100%);
+      color:var(--text);
+      padding:20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;
+      box-shadow:0 8px 28px rgba(124,58,237,0.18);
+    }
+    .title{font-size:1.25rem;font-weight:800;line-height:1}
+    .subtitle{font-size:0.85rem;color:var(--muted)}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);
+      padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;color:white;box-shadow:0 8px 30px rgba(6,182,212,0.08)}
+    .btn:active{transform:translateY(1px)}
+    .small{padding:6px 10px;font-size:0.92rem}
+
+    /* dropzone */
+    .dropzone{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:14px;
+      border:1px dashed rgba(255,255,255,0.05);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      transition:box-shadow .25s, transform .12s;
+    }
+    .dropzone.dragover{box-shadow:0 10px 30px rgba(6,182,212,0.08);transform:translateY(-3px)}
+    .dz-text{color:var(--muted)}
+
+    /* gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap:12px;
+    }
+    .thumb{
+      background:var(--glass);
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      min-height:120px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:transform .25s, box-shadow .25s, opacity .28s;
+      cursor:zoom-in;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center}
+    .thumb:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    .thumb .meta{
+      position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:999px;font-size:0.82rem;color:var(--text)
+    }
+    .thumb .actions{
+      position:absolute;right:8px;top:8px;display:flex;gap:8px;
+    }
+    .icon-btn{background:rgba(0,0,0,0.35);border-radius:10px;padding:6px;cursor:pointer;color:var(--text);border:0}
+
+    /* modal viewer */
+    .modal{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+      background:rgba(2,6,23,0.8);backdrop-filter:blur(6px);z-index:60;padding:18px;opacity:0;pointer-events:none;transition:opacity .22s;
+    }
+    .modal.open{opacity:1;pointer-events:auto}
+    .viewer{
+      max-width:100%;max-height:100%;border-radius:12px;overflow:hidden;position:relative;background:#000;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+    .viewer .nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:18px;pointer-events:none}
+    .nav button{pointer-events:auto}
+
+    .viewer .topbar{position:absolute;left:18px;top:18px;display:flex;gap:8px;align-items:center}
+    .viewer .bottombar{position:absolute;left:18px;bottom:18px;display:flex;gap:10px;align-items:center}
+
+    /* small */
+    .muted{color:var(--muted)}
+    .empty{padding:32px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);text-align:center;color:var(--muted)}
+
+    /* animations and media */
+    @media (prefers-reduced-motion: no-preference){
+      .thumb{transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s}
+      .viewer img{animation:fadeIn .38s ease}
+      @keyframes fadeIn{from{opacity:.3;transform:scale(.98)} to{opacity:1;transform:scale(1)}}
+    }
+
+    @media (max-width:720px){
+      .wrap{padding:6px}
+      .title{font-size:1.05rem}
+      .dropzone{padding:12px;flex-direction:column;align-items:flex-start}
+      .gallery{grid-template-columns:repeat(auto-fit, minmax(140px,1fr))}
+      .btn{padding:8px 10px}
+    }
+
+    footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:0.9rem;margin-top:6px}
+  </style>
 </head>
-<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden min-h-screen flex flex-col relative">
-<div class="fixed inset-0 z-[-1] pointer-events-none opacity-30">
-<!-- STITCH_SHADER_START:ANIMATION_23 class="absolute inset-0 w-full h-full" -->
-<div class="absolute inset-0 w-full h-full" style="display:block;">
-<canvas id="shader-canvas-ANIMATION_23" style="display:block;width:100%;height:100%" width="1280" height="2946"></canvas>
-<script>
-(function() {
-  const canvas = document.getElementById('shader-canvas-ANIMATION_23');
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="brand" aria-label="arafat-memories">
+        <div class="logo" aria-hidden="true">AM</div>
+        <div>
+          <div class="title">arafat-memories</div>
+          <div class="subtitle">Фотоальбом — сохраняй и смотри воспоминания</div>
+        </div>
+      </div>
 
-  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
-  // This fires on initial layout and whenever the element is resized.
-  function syncSize() {
-    const w = canvas.clientWidth  || 1280;
-    const h = canvas.clientHeight || 720;
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width  = w;
-      canvas.height = h;
-    }
-  }
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(syncSize).observe(canvas);
-  }
-  syncSize();
+      <div class="controls" role="toolbar" aria-label="Controls">
+        <button id="importBtn" class="btn small">Загрузить</button>
+        <input id="fileInput" type="file" accept="image/*" multiple style="display:none" />
+        <button id="downloadAll" class="btn small">Скачать всё</button>
+        <button id="clearAll" class="btn small">Удалить всё</button>
+      </div>
+    </header>
 
-  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-  if (!gl) return;
-  const vs = `attribute vec2 a_position;
-varying vec2 v_texCoord;
-void main() {
-  v_texCoord = a_position * 0.5 + 0.5;
-  gl_Position = vec4(a_position, 0.0, 1.0);
-}`;
-  const fs = `precision highp float;
-uniform float u_time;
-uniform vec2 u_resolution;
-uniform vec2 u_mouse;
-varying vec2 v_texCoord;
+    <div id="dropzone" class="dropzone" aria-label="Dropzone">
+      <div style="flex:1">
+        <div style="font-weight:700">Перетащите фото сюда или нажмите «Загрузить»</div>
+        <div class="dz-text muted">Поддерживается drag&drop, вставка из буфера (Ctrl+V) и обычный выбор файлов</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="pasteHelp" class="btn">Как вставить</button>
+      </div>
+    </div>
 
-void main() {
-    vec2 uv = v_texCoord;
-    vec2 mouse = u_mouse / u_resolution;
-    
-    // Create a soft, slow-moving gradient
-    float dist = distance(uv, vec2(0.5) + 0.1 * vec2(sin(u_time * 0.5), cos(u_time * 0.3)));
-    float mouseDist = distance(uv, mouse);
-    
-    vec3 color1 = vec3(0.1, 0.1, 0.12); // Deep Charcoal
-    vec3 color2 = vec3(0.15, 0.15, 0.18); // Slightly lighter
-    vec3 accent = vec3(0.8, 0.6, 0.2); // Warm accent
-    
-    vec3 finalColor = mix(color1, color2, smoothstep(0.0, 1.0, dist));
-    finalColor += accent * (1.0 - smoothstep(0.0, 0.8, mouseDist)) * 0.05; // Subtle mouse glow
-    
-    gl_FragColor = vec4(finalColor, 1.0);
-}`;
-  function cs(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
-  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  const pos = gl.getAttribLocation(prog, 'a_position');
-  gl.enableVertexAttribArray(pos);
-  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-  const uTime = gl.getUniformLocation(prog, 'u_time');
-  const uRes = gl.getUniformLocation(prog, 'u_resolution');
-  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+    <section aria-labelledby="galleryTitle">
+      <h2 id="galleryTitle" style="margin:6px 0 10px 0">Галерея</h2>
+      <div id="gallery" class="gallery" role="list"></div>
+      <div id="empty" class="empty muted" style="display:none">Галерея пуста — добавьте фото</div>
+    </section>
 
-  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
-  // Shaders that need normalized coords should use: u_mouse / u_resolution.
-  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
-  window.addEventListener('mousemove', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width && rect.height) {
-      const nx = (event.clientX - rect.left) / rect.width;
-      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
-      mouse.x = nx * canvas.width;
-      mouse.y = ny * canvas.height;
-    }
-  });
+    <footer>
+      <div>© <span id="year"></span> arafat-memories</div>
+      <div class="muted">Работает офлайн в этом браузере</div>
+    </footer>
+  </div>
 
-  function render(t) {
-    if (typeof ResizeObserver === 'undefined') syncSize();
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    if (uTime) gl.uniform1f(uTime, t * 0.001);
-    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
-    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    requestAnimationFrame(render);
-  }
-  render(0);
-})();
-</script>
-</div>
-<!-- STITCH_SHADER_END:ANIMATION_23 -->
-</div>
-<!-- TopAppBar -->
-<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline-variant">
-<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-full mx-auto">
-<div class="flex items-center gap-4">
-<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-primary">arafat-memories</span>
-</div>
-<nav class="hidden md:flex items-center gap-8">
-<a class="font-label-sm text-label-sm text-primary font-bold border-b-2 border-secondary-fixed-dim pb-1 hover:bg-surface-container-low transition-all duration-200" href="#">Gallery</a>
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200" href="#">Collections</a>
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200" href="#">Chronology</a>
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200" href="#">About</a>
-</nav>
-<div class="flex items-center gap-4">
-<div id="search-container" class="relative flex items-center group">
-  <input id="gallery-search" type="text" placeholder="Search memories..." class="w-0 opacity-0 group-[.active]:w-48 md:group-[.active]:w-64 group-[.active]:opacity-100 group-[.active]:px-4 py-1.5 text-body-md font-body-md bg-surface-container-low border border-outline-variant rounded-full transition-all duration-300 focus:outline-none focus:border-primary">
-  <button id="search-toggle" aria-label="Toggle Search" class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low rounded-full">
-    <span class="material-symbols-outlined">search</span>
-  </button>
-  <button id="search-clear" class="hidden absolute right-10 p-1 text-on-surface-variant hover:text-primary">
-    <span class="material-symbols-outlined text-[18px]">close</span>
-  </button>
-</div>
-<button aria-label="Favorite" class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low rounded-full">
-<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: &quot;FILL&quot; 0;">favorite</span>
-</button>
-</div>
-</div>
-</header>
-<!-- Main Content -->
-<main class="flex-grow flex flex-col pt-16 pb-24 px-margin-mobile md:px-margin-desktop w-full max-w-screen-2xl mx-auto relative z-10">
-<!-- Hero Section -->
-<section class="text-center mb-16 md:mb-24 flex flex-col items-center justify-center fade-in-up visible">
-<h1 class="font-display-lg text-display-lg text-primary mb-4 font-bold tracking-tight">arafat-memories</h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto italic">Preserving the essence of time, one moment at a time. A digital archive of fleeting memories, curated for eternity.</p>
-</section>
-<!-- Masonry Gallery -->
-<div id="no-results" class="hidden flex-col items-center justify-center py-20 text-center">
-  <span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-30 mb-4">search_off</span>
-  <p class="font-display-lg text-headline-lg text-on-surface-variant">No memories found</p>
-  <p class="font-body-md text-body-md text-on-surface-variant mt-2">Try adjusting your search terms.</p>
-</div><div class="masonry w-full">
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 1" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAylFOJye5YUUb14yRQi4hLlsvHf6lAI-q3n_lClXWmQU47TpYMc74Dp736qHt4u-R9I9MGLe8nTEpUIfhWzoM-iQza2ubEd02DF5odWlM_8Vc7Hk5zjdMt_9FFAYxpl4BmbzEl6OSOunQ41TlsowjCw86x2XX1zT3Lv_qpGO20GP71fWbJfReN83dAUQwlx-ZbKEWx0Ss90qfXlKag2ZtWLOFG-M-bDM5lheWWdynborzamHFi5lI5-dV30a_VV7RN2Q">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 1</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 2" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYp8TTrmt83TvrMZWEco60Ti9r7I4Er3bbrYY-aZLU4c13sNSJIVwm9icmDMq4ooEix6E0-5DG3RemIeWbf1SdUXZ4CcB_SGNJwJuwYSZt98QYLFtKvv9uXV-u8wQb1aFymNdsnTDXoldfQlQ5-lDZ3yQHo6r4cC3N8FnbxhzhQoaDghCsmw32oCSw8UjfFTeeFOT_-o-x7l3cNvVySN-lpha-cUzftddFVEl14Vm1xadzzUZWRKRx7vUeToryPaK6Rg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 2</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 3" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6UoAZlDp-XGNF147XoMtMl7rQOMdsMHlVpX7XZsg3ik3A7JGcGxS0cRbh714_tOFwkC8HzhG2BOmxGoNq5EcTpIz6oCYWKG3yTaHCJM50A2tPGGU8bdqvh57-kfqXbrLvz_HavYhUtsRu_AsdRa_bsZisnsVnrWW00RIm8lfZMe4CClDGclfiemkh9Q4O7mjoCgrRAtb0VfoBbRBBncYAuKD8yrX_EmfiXjO7mOxhamQBeSwP52Ek5i5DSA36FiaAbw">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 3</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 4" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr8dXQHmvKoDBbWlE6_fgR9qgo-wB1UIJ-g3GgBmknxuTUoTVB1UB7iGB0PtFXulB4bq4A_hAU5S92BLFEYQn3jlGZbiyu2ze_l302pu032FUgeZGevuTZkrwUqwJCxZKCA8IT50w8S9fICxjXOH9o-K2Nxi9QwzZ_5HvGI-WXENWXTLlYPqU4VvI2_bcCl9M5HyyquRMHYuhSO_GaNrsHMBtM4JNg7r830RsxamAF2O_s86D7al79c9kykuGS80AzXA">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 4</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 5" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkwYNX0TIX4Vw5E9V7XwKUdbjqG4VdZ964Xqp84Ymqboogd3SDNokKa5boMa8BI0PlBYAZqTbc3kyeWGGgNNxxDmt0kT8WJ3BjVgVsXsJXhs3QvxmMHLNaAwNfSvjo_yQjzdvtRLx_pVcfvopI_V1VvPeJQIRgfhsDtTAIiGoW0t8fwkDQFLoGBrUeRIgTZfabFPnVxAkbYUZZ_pHDSuJFCiMuQUNo3BS57S3s6W4iBOJ-MA1iHyNDjz1BqNZqApcRrg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 5</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 6" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB40q0NJhJnezKEqbK7Xv_zIhLA1uoiT5Ffc5WlRN8YK8S1-t9-obHSn0_x43qiHIwUycikydtoHE_Ebe9yvDmnMhda7m85qQZbg_Oldwr2OiWYcOCpGgYgByc5S2VGK5ZII5xWBnRrOvhp9E8hThELDrBF0vYf4d3B_azIG-E_GTSuKY904oQ9hSrmHsisakzKJgZWk4Q1suj9oewFcD3GGdq_e9YX5hqudziLd-v1TQXKqyOl-ocQBV37vr6TTP6KNw">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 6</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 7" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzHrsRoSWcAYrm9nNHIR1ZRMCA8LQkvtsfdwyjACSJtYNluBk-U5jVFoBABkTH1k1Y9ZmeWDL15shNSzf1g5WDoN8SCHPYXwts4G-a3Z8YlwdXn42gQE6r-XlktlnatY-kgnxF8dqtGZXFo5ySPLjVabYFQYOBtx08wfNq2ce_tAHpf0dsbQBje_KuhZdinJ3cn_a5bjV6It6ockoFvBOyL8K6R1dQ0p_-2Lk5NZFUikM4SzHcX6ZvgeQuv-D19n2Zjg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 7</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 8" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvMqjUzhx0PWmC8ru77WPT2v4_6se5zBm8qyRqyauGRbWfQ7H8hayDBVL-RdOzQKQ1Lxlri1974kCzBHex4r8ctgcrl7E_2tbADNKly2WSdt0c4iqUg6m2BrlBd49KIL7SJZkOWf23C0S761mOqIYXOt-yS-P-bgJnTV-a6q8rWJWnosqZ70pTNBmgeahv-7ssEz9fAd2DZsvl6Uxe2l_GMl0mKwWQk4TtC4qWAQxS-sXoEoN1ZrHGaPCc9VNj545Png">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 8</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 9" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9roWYXxElGJGb5cNUcK8rSnc3uRb4QTyNZh8eHz4wHW_t78tlbYFgGr1yqbvTsR6wxyRqK43s79LUUl06w6CD4Qr-kpj_fBUVGN88mytnBGaUHAdrqo2hmD0fNfhlREV26s2vnq6oQeXkbtfJHF4QxfR5prWyphNspbWh2JEYE6eVWpmiX8hkonpmzuA71GP--fmceuhxdLLJ4pVI4iKbG3NOfmiotsMNuLvYoU13J1gM64GJSRcorrj-2f2NoYpTtg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 9</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 10" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANdKuXBzoOa1nVv1x7a5nXVrXP8Hew2tm0X9bXGGdw8OLG3mmXJaxTrC2AEL_ww2Ipy0a5j-3KDlz5TLlgWg-_Sx49sBH-RXlzSDuM9_BB_Cx4YZkU7aAkmto4ZFippRmm8qvx8NuxiCcJuj5cJ1w2vx1AGZfjw8lcT4BahBtiwCIzVGaF7yneGxlSchiSMPRTPykW49K6kP9esiiBF3kWEzuDpnjcAYGH35NJ-nAwROl-Z7Bz7nlHvGoxT2ynjXq8Qg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 10</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 11" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApoE5OGiDu7wIHqeA9JkTHa5qKeicbuSjbk5pkKYhhz7EbpwQEP7N1rMWCTimFWor3ProsWvR7xreBoybBOvU9RqyGvmLQsPfBFlbji6qzUjzg48M3BAzhcjrX42wgVDiYLOQH7n7wLcQiUDEexlLNQaCMg9YhAXiDZ8xV2Zec8MTl0tjiwvuWjk-wYqYWJnMhRgO0oz4krX-51Zd6w0Q1CpspFF6jhppqAC-EPupfyOnnwTW1nuPdzUZS4B9RC3rxqw">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 11</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 12" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGtqYHBH54N7kcrzhEWk8pRieX9WNFw5xmrWLPJ32Q7JPwTqb8o4Amr7Ys-VEDFgQGmXgMx4OsMPbdtQBnqyS20bDfVi4gj3_Dm6X1mvDUfXU0V3l4l5fAvNRtNd37a9sl0pkn9naryh68fzD36zPaC4iBBjR36wfDuMSCApiC_kYkFkKgJ8zpOd36S8McVPvQVZ3NdueMuLjouwJTHqdlONeHL9EP4WZ0g70HiFd90azoleg7Fqx4aePbvk5wkS2f7w">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 12</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 13" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD55H2E1bcZyxvhk0YA1WhfX8ldjLTHp5TdaT5M_2UrhVHC7ObhK0SZWNScFyzCbFtRvIa-z8ksdZAFkszF6EwsDcb-MsC8VpwDRJCilr0i3ouv3r-cQxVW8gCdovZ8CevIGB1bz4UDTeEw-ElOEsq-d6m5s71TzdI0x7QGMLAwSJNXhi0OWjhk3qh48gUi0PEQXcXYGwMMc7rluyxUzn5TNDuryGCGut43T3IRtr6cr8U5Z6IkqwkvDG3EHJ2bqPC-hQ">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 13</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 14" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDLXPiRjod8X-4zM1axIP7cCgegAjLXSt2rJBnzRlyxKnCaimw_URcsmZeGrmN4UuiVuvjQLKkwni8sGTA5xuzybyj5PcsHJwIG35L8Kim4a2XTVGoOgTvVeVapJPDdnOfyAUKPlEHi0dxev7bQfGmLygfmJmioxHeMG6p_0JlPJL2KorvnCwwI0sEmiFjvRtuDwUhuVq8PLrSAJT97pOahvwte0UGNnYq-H5x2rA5c-7JfEHdi9Di1HvWdrS5Jmn0qg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 14</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 15" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhOHI7UVUwcxFuOD-DQi-_DrQPBoE_-kv1yJ8xSghS2ow4-zOsJe3vOP8WPI1Gl_td7bfuMdIp92qbMfmk3ohyaulPkajML2hVhsdmZfIyan41Jm6fTRGejjJT3ceTl7eQiP0yxItoByd93fxEIqqHiFZZSQ9DLtlBVg__63BdIrlu7tr3pqLNEbOznnry5xW7VQKvtb9KaYoH8CmC6PnQoN2FUbZb_U7szrzazdClK7_0Lb_mbx38dGGYJyOk_vt1DA">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 15</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 16" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpAFP-387qIUFDLzGwwT6RDchskkDKOdbU8edoijIVMTrfC8sn4OV1C5jBZmO6qKNZRAJmKjiptPCPkKXjLRSBVrAvDV4U_0F3dp5grLGIf-NdX08x5LNLMtj7ifnsnBXIXEvyz6Sj9JQ-7dWqRvEFZ_hpjZytmABUUP4XmilV4ilOysuNgIVe_OFQl9QStIiTugyFm3htFDo5wy0ILGikdf8KQ4rgtPZQ3wwyGZdvC5kS0HHC-pDtq6GnR1jXm9aFBg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 16</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 17" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0yg9J33AiV72TCMC2KNuYaiOXum4LllJw3x1qrE_7qPkcXZYF0w_p61-qyLp6TqZ3PjST_G1gCct-VJC8bGxI4gz56Nr1mqKKv8xQk92UPeDCUGzE8FOzf_qRMTTVUhSdaniCC0F4DJHO6ygOhSB40PkgFWr_pthy37B9wWTjuv2KrlJE_Xw8vUFrbfkCjb7qk_apJTwhbnuR5a9PGYhcSR-WP2TOSCByjhDMGmXN3zOWu3XoxLqsSS34VpNZm415zA">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 17</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 18" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUW9s5AU_6O5QczpdCkJlmCfUKR1PqqsjttOET5n4k4tUgFOVDTiNTHD3bTTWJDhAFEjYvwUN-hy_ZUI6Brg0v4VSTqlGxZgv4UKXQ0YZ8lnfLMAUVKHBJyIfvnoiIijEGA0Ekou6pS_7DRJB7cxWCTI4oTCvIowYVEzdB0ve1WATpZ6S7pKFWIgsGRitO733u0MWaeTh3UU-gq90REdWgNbqvslyWcTEGFnUvNFugFwrNBQUDvE81Vy3AiFsAgyswqg">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 18</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 19" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwY5_vWLr_XpO_Ic1Ivq3iubvf6hqB-erpleY6VTrlBoz1quVT0tOEc-ZbKwjXhbVWfxavCnQzfEe-vYJNfPp5xa1VrdM2ZFU2E15UkzjvyaFOpzKjmTH8w0En7iDia6fSC_bXdDaibjWZ0ZgOPpcra25-qBL8lFIkIOoE3uvl7971Crhb0lgsM9E_ZoJwcQHB_UktK3lsB883EkVvSV48fraJHGBQKNoDt5q_6U7c0qdOnXz_aSePsg2CCcjfiv1CSQ">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 19</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-<div class="masonry-item relative group overflow-hidden rounded shadow-sm border border-outline-variant/30 bg-surface fade-in-up visible">
-<img alt="Memory 20" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBANjUomIX2X_UHcNp_IdFAspayG7xLSrC634scCkmu5ztp4uIZpFDl-FyA6pZo5Fg93xQEOcrsEqqljAhf0OaHJ6uLI_xtuPXvVpI-dvcmXMtssHpfhx3x0FvIi1jLTlJdSB28ZptOU8Dw9h8Qlo_RFjNcrLZypdykPOAGbOY7fTJ1pbbVegWBk3g7QPU5KIVxBhDIuAmURbHdjk4-6HMsbWD1CDWZpTJyJ8af5ja6SXyfegaWSQ9Mq4gYQQCdobSHSA">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-<span class="text-on-primary font-label-sm text-label-sm">Memory Fragment 20</span>
-<button aria-label="Favorite" class="ml-auto p-2 text-on-primary hover:scale-110 transition-transform">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
-</button></div>
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer class="mt-auto bg-surface-container-low border-t border-outline-variant relative z-10 w-full">
-<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-12 gap-gutter max-w-screen-2xl mx-auto">
-<div class="text-center md:text-left">
-<p class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">arafat-memories</p>
-<p class="font-body-md text-body-md text-on-surface-variant">© 2024 arafat-memories. Preserving the essence of time.</p>
-</div>
-<div class="flex flex-wrap justify-center gap-6 mt-6 md:mt-0">
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Terms of Service</a>
-<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Archive Access</a>
-</div>
-</div>
-</footer>
-<!-- Bottom Navigation for Mobile -->
-<div class="md:hidden fixed bottom-0 w-full bg-surface border-t border-outline-variant z-50 py-2 px-4 flex justify-around items-center">
-<button class="flex flex-col items-center p-2 text-primary font-bold">
-<span class="material-symbols-outlined" data-icon="gallery" data-weight="fill" style="font-variation-settings: 'FILL' 1;">photo_library</span>
-<span class="text-[10px] mt-1 font-label-sm">Gallery</span>
-</button>
-<button class="flex flex-col items-center p-2 text-on-surface-variant">
-<span class="material-symbols-outlined" data-icon="collections">collections_bookmark</span>
-<span class="text-[10px] mt-1 font-label-sm">Collections</span>
-</button>
-<button class="flex flex-col items-center p-2 text-on-surface-variant">
-<span class="material-symbols-outlined" data-icon="chronology">history</span>
-<span class="text-[10px] mt-1 font-label-sm">Chronology</span>
-</button>
-<button class="flex flex-col items-center p-2 text-on-surface-variant">
-<span class="material-symbols-outlined" data-icon="about">info</span>
-<span class="text-[10px] mt-1 font-label-sm">About</span>
-</button>
-</div>
-<!-- Intersection Observer for Scroll Animations -->
-<script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            });
+  <!-- Modal Viewer -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="viewer" role="document">
+      <div class="topbar">
+        <button id="closeModal" class="btn small">Закрыть</button>
+      </div>
+      <div class="nav">
+        <button id="prevBtn" class="btn">◀</button>
+        <button id="nextBtn" class="btn">▶</button>
+      </div>
+      <img id="viewImg" src="" alt="Фото" />
+      <div class="bottombar">
+        <button id="downloadBtn" class="btn">Скачать</button>
+        <button id="shareBtn" class="btn">Поделиться</button>
+        <button id="deleteBtn" class="btn">Удалить</button>
+      </div>
+    </div>
+  </div>
 
-            document.querySelectorAll('.fade-in-up').forEach((el) => {
-                observer.observe(el);
-            });
-        });
-    </script>
+  <script>
+    // Простая обёртка для IndexedDB
+    const DB_NAME = 'am-db';
+    const STORE = 'photos';
+    let dbPromise = null;
 
-
-<div id="toast-container" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none"></div><style class="">#toast-container .toast { background: #1c1b1b; color: #ffffff; padding: 12px 24px; border-radius: 0.5rem; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.1); opacity: 0; transform: translateY(20px); transition: all 0.3s ease; } #toast-container .toast.show { opacity: 1; transform: translateY(0); }</style><script class="">
-(function() {
-    const toastContainer = document.getElementById('toast-container');
-    
-    function showToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.textContent = message;
-        toastContainer.appendChild(toast);
-        setTimeout(() => toast.classList.add('show'), 10);
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+    function openDB(){
+      return new Promise((res, rej) => {
+        if(dbPromise) return res(dbPromise);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if(!db.objectStoreNames.contains(STORE)){
+            db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = e => {
+          dbPromise = e.target.result;
+          res(dbPromise);
+        };
+        req.onerror = e => rej(e.target.error);
+      });
     }
 
-    // Handle Masonry Item Clicks (Saving)
-    document.querySelectorAll('.masonry-item').forEach(item => {
-        item.style.cursor = 'pointer';
-        item.addEventListener('click', (e) => {
-            if (e.target.closest('button')) return; // Don't trigger if clicking a button inside
-            showToast('Saving to gallery...');
-        });
+    async function addImageFile(file){
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const store = tx.objectStore(STORE);
+        const item = { blob: file, name: file.name || ('photo_' + Date.now()), created: Date.now() };
+        const req = store.add(item);
+        req.onsuccess = () => res(req.result);
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    async function getAll(){
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const req = store.getAll();
+        req.onsuccess = () => res(req.result);
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    async function getById(id){
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const req = store.get(id);
+        req.onsuccess = () => res(req.result);
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    async function delById(id){
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const store = tx.objectStore(STORE);
+        const req = store.delete(id);
+        req.onsuccess = () => res();
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    async function clearAll(){
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const store = tx.objectStore(STORE);
+        const req = store.clear();
+        req.onsuccess = () => res();
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    // UI
+    const fileInput = document.getElementById('fileInput');
+    const importBtn = document.getElementById('importBtn');
+    const dropzone = document.getElementById('dropzone');
+    const gallery = document.getElementById('gallery');
+    const empty = document.getElementById('empty');
+    const yearSpan = document.getElementById('year');
+    const modal = document.getElementById('modal');
+    const viewImg = document.getElementById('viewImg');
+    const closeModal = document.getElementById('closeModal');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const downloadAllBtn = document.getElementById('downloadAll');
+    const clearAllBtn = document.getElementById('clearAll');
+    let items = []; // loaded items
+    let currentIndex = -1;
+
+    yearSpan.textContent = new Date().getFullYear();
+
+    importBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      await handleFiles(files);
+      fileInput.value = '';
     });
 
-    // Handle Favorite Buttons
-    document.querySelectorAll('button[aria-label="Favorite"], .absolute button').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const icon = btn.querySelector('.material-symbols-outlined');
-            if (icon) {
-                const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
-                if (isFilled) {
-                    icon.style.fontVariationSettings = "'FILL' 0";
-                    showToast('Removed from favorites');
-                } else {
-                    icon.style.fontVariationSettings = "'FILL' 1";
-                    showToast('Added to favorites');
-                }
-            }
-        });
+    // drag & drop
+    ['dragenter','dragover'].forEach(n => {
+      dropzone.addEventListener(n, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); });
     });
-})();
-</script><script>
-(function() {
-    const searchContainer = document.getElementById('search-container');
-    const searchToggle = document.getElementById('search-toggle');
-    const searchInput = document.getElementById('gallery-search');
-    const searchClear = document.getElementById('search-clear');
-    const masonryItems = document.querySelectorAll('.masonry-item');
-    const noResults = document.getElementById('no-results');
-    const masonryGrid = document.querySelector('.masonry');
-
-    searchToggle.addEventListener('click', () => {
-        searchContainer.classList.toggle('active');
-        if (searchContainer.classList.contains('active')) {
-            searchInput.focus();
-        }
+    ['dragleave','drop'].forEach(n => {
+      dropzone.addEventListener(n, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); });
+    });
+    dropzone.addEventListener('drop', async e => {
+      const dt = e.dataTransfer;
+      const files = Array.from(dt.files || []).filter(f => f.type.startsWith('image/'));
+      await handleFiles(files);
     });
 
-    searchInput.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase().trim();
-        let visibleCount = 0;
+    // paste
+    window.addEventListener('paste', async e => {
+      const items = Array.from(e.clipboardData.items || []);
+      const files = items.map(i => i.getAsFile()).filter(Boolean).filter(f => f.type && f.type.startsWith('image/'));
+      if(files.length) await handleFiles(files);
+    });
 
-        searchClear.classList.toggle('hidden', term === '');
+    // help
+    document.getElementById('pasteHelp').addEventListener('click', () => {
+      alert('Вы можете вставить изображение из буфера (Ctrl+V / Вставить) или перетащить фото сюда, либо нажать Загрузить и выбрать файлы.');
+    });
 
-        masonryItems.forEach(item => {
-            const text = item.querySelector('span').textContent.toLowerCase();
-            if (text.includes(term)) {
-                item.style.display = 'block';
-                visibleCount++;
-            } else {
-                item.style.display = 'none';
-            }
+    async function handleFiles(files){
+      if(!files.length) return;
+      for(const f of files){
+        // convert to blob if image dataURI? we already have File
+        await addImageFile(f);
+      }
+      await reload();
+      // subtle animation: focus on last added
+      gallery.lastElementChild?.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    // render gallery
+    async function reload(){
+      items = await getAll();
+      renderGallery();
+    }
+
+    function renderGallery(){
+      gallery.innerHTML = '';
+      if(!items || items.length === 0){
+        empty.style.display = '';
+        return;
+      } else {
+        empty.style.display = 'none';
+      }
+      items.sort((a,b)=>b.created - a.created);
+      items.forEach((it, idx) => {
+        const url = URL.createObjectURL(it.blob);
+        const el = document.createElement('div');
+        el.className = 'thumb';
+        el.setAttribute('role','listitem');
+        el.innerHTML = `
+          <img src="${url}" alt="${escapeHtml(it.name)}" loading="lazy" />
+          <div class="meta">${new Date(it.created).toLocaleString()}</div>
+          <div class="actions">
+            <button class="icon-btn" data-action="view" title="Открыть">🔍</button>
+            <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
+            <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
+          </div>
+        `;
+        // click handlers
+        el.querySelector('[data-action="view"]').addEventListener('click', () => openViewerById(it.id));
+        el.querySelector('[data-action="download"]').addEventListener('click', () => downloadItem(it.id));
+        el.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if(confirm('Удалить это фото?')){ await delById(it.id); await reload(); }
         });
+        // click on thumb image opens viewer
+        el.querySelector('img').addEventListener('click', () => openViewerById(it.id));
+        gallery.appendChild(el);
+      });
+    }
 
-        if (visibleCount === 0) {
-            noResults.classList.remove('hidden');
-            noResults.classList.add('flex');
-            masonryGrid.classList.add('hidden');
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    // viewer logic
+    async function openViewerById(id){
+      const list = items.slice().sort((a,b)=>b.created-a.created);
+      currentIndex = list.findIndex(i => i.id === id);
+      if(currentIndex === -1) return;
+      await showAtIndex(list, currentIndex);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    async function showAtIndex(list, idx){
+      const item = list[idx];
+      if(!item) return;
+      const blob = item.blob;
+      const url = URL.createObjectURL(blob);
+      viewImg.src = url;
+      viewImg.dataset.id = item.id;
+      currentList = list;
+    }
+
+    closeModal.addEventListener('click', closeViewer);
+    modal.addEventListener('click', e => { if(e.target === modal) closeViewer(); });
+    function closeViewer(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); viewImg.src=''; currentIndex=-1; }
+
+    prevBtn.addEventListener('click', () => navigate(-1));
+    nextBtn.addEventListener('click', () => navigate(1));
+    function navigate(dir){
+      if(currentIndex === -1) return;
+      const list = items.slice().sort((a,b)=>b.created-a.created);
+      currentIndex = (currentIndex + dir + list.length) % list.length;
+      showAtIndex(list, currentIndex);
+    }
+
+    // keyboard
+    window.addEventListener('keydown', e => {
+      if(modal.classList.contains('open')){
+        if(e.key === 'ArrowLeft') navigate(-1);
+        if(e.key === 'ArrowRight') navigate(1);
+        if(e.key === 'Escape') closeViewer();
+      }
+    });
+
+    // touch swipe
+    let touchStartX = 0;
+    viewImg.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    viewImg.addEventListener('touchend', e => {
+      const dx = (e.changedTouches[0].clientX - touchStartX);
+      if(Math.abs(dx) > 40){
+        navigate(dx > 0 ? -1 : 1);
+      }
+    });
+
+    // download single
+    async function downloadItem(id){
+      const it = await getById(id);
+      if(!it) return;
+      const blob = it.blob;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = it.name || ('photo_'+it.id+'.jpg');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // modal download / share / delete
+    downloadBtn.addEventListener('click', () => {
+      const id = parseInt(viewImg.dataset.id);
+      if(!isNaN(id)) downloadItem(id);
+    });
+    deleteBtn.addEventListener('click', async () => {
+      const id = parseInt(viewImg.dataset.id);
+      if(isNaN(id)) return;
+      if(confirm('Удалить это фото?')){
+        await delById(id);
+        await reload();
+        closeViewer();
+      }
+    });
+    shareBtn.addEventListener('click', async () => {
+      const id = parseInt(viewImg.dataset.id);
+      if(isNaN(id)) return;
+      const it = await getById(id);
+      if(!it) return;
+      // try Web Share API
+      try {
+        const file = new File([it.blob], it.name || 'photo.jpg', { type: it.blob.type || 'image/jpeg' });
+        if(navigator.canShare && navigator.canShare({ files: [file] })){
+          await navigator.share({ files: [file], title: 'arafat-memories', text: 'Фото из arafat-memories' });
+        } else if(navigator.share){
+          // fallback: share url blob is not allowed, so just share text
+          await navigator.share({ title: 'arafat-memories', text: 'Фото сохранено в arafat-memories' });
         } else {
-            noResults.classList.add('hidden');
-            noResults.classList.remove('flex');
-            masonryGrid.classList.remove('hidden');
+          alert('Поделиться не поддерживается в этом браузере. Используйте скачивание.');
         }
+      } catch(err){
+        console.error(err);
+        alert('Ошибка при попытке поделиться: ' + (err.message || err));
+      }
     });
 
-    searchClear.addEventListener('click', () => {
-        searchInput.value = '';
-        searchInput.dispatchEvent(new Event('input'));
-        searchInput.focus();
+    // download all (simple sequential download)
+    downloadAllBtn.addEventListener('click', async () => {
+      if(!items || items.length===0){ alert('Нет фото для скачивания'); return; }
+      if(!confirm('Скачать все фото по очереди? (будут загружаться по одному)')) return;
+      const list = items.slice().sort((a,b)=>b.created-a.created);
+      for(const it of list){
+        await new Promise(r => {
+          const url = URL.createObjectURL(it.blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = it.name || ('photo_'+it.id+'.jpg');
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          setTimeout(r, 400); // небольшая пауза чтобы браузер успел
+        });
+      }
     });
 
-    // Close search on escape
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && searchContainer.classList.contains('active')) {
-            searchContainer.classList.remove('active');
-            searchInput.value = '';
-            searchInput.dispatchEvent(new Event('input'));
-        }
+    clearAllBtn.addEventListener('click', async () => {
+      if(!confirm('Удалить все фото навсегда из этого браузера?')) return;
+      await clearAll();
+      await reload();
     });
-})();
-</script></body></html>
+
+    // initial load
+    reload();
+
+    /* Utility: for demo convenience, user may paste images from chat or phone.
+       Note: если вы хотите автоматически добавить изображения, просто перетащите их сюда или нажмите "Загрузить" и выберите файлы. */
+
+    // Accessibility: focus trap not necessary for simple modal, but ensure close on Escape already added.
+
+    // END
+  </script>
+</body>
+</html>
