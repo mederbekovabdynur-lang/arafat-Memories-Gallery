@@ -2,155 +2,97 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>arafat-memories</title>
-  <meta name="description" content="arafat-memories — личный фото и видео альбом. Загрузите фото/видео, сохраняйте и просматривайте на телефоне." />
+  <meta name="description" content="arafat-memories — личный фотоальбом. Массовая загрузка, офлайн-хранение и быстрая галерея для мобильных." />
   <style>
     :root{
-      --bg:#0b1020;
-      --card:#0f1724;
+      --bg:#031024;
       --accent:#7c3aed;
       --accent-2:#06b6d4;
       --muted:#9aa9bf;
       --text:#eef7ff;
       --glass: rgba(255,255,255,0.03);
       --radius:14px;
-      --gap:16px;
+      --gap:14px;
+      --max-width:1100px;
+      --btn-size:48px;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;
-      background: linear-gradient(180deg,#071028 0%, #071427 100%);
+      padding:env(safe-area-inset-top,18px) env(safe-area-inset-right,12px) env(safe-area-inset-bottom,18px) env(safe-area-inset-left,12px);
+      display:flex;justify-content:center;
+      background:linear-gradient(180deg,#031024 0%, #071427 100%);
       color:var(--text);
-      padding:20px;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      justify-content:center;
-      font-size:16px;
+      font-size:16px;line-height:1.4;
     }
-    .wrap{
-      width:100%;
-      max-width:1100px;
-      display:flex;
-      flex-direction:column;
-      gap:18px;
-    }
+    .wrap{width:100%;max-width:var(--max-width);display:flex;flex-direction:column;gap:var(--gap);padding:8px}
 
-    header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-    }
-    .brand{
-      display:flex;
-      gap:12px;
-      align-items:center;
-      text-decoration:none;
-      color:var(--text);
-    }
-    .logo{
-      width:52px;height:52px;border-radius:12px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;
-      box-shadow:0 8px 28px rgba(124,58,237,0.18);
-    }
-    .title{font-size:1.25rem;font-weight:800;line-height:1}
-    .subtitle{font-size:0.85rem;color:var(--muted)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:18px;box-shadow:0 8px 28px rgba(124,58,237,0.16)}
+    .title{font-weight:800;font-size:1.15rem}
+    .subtitle{color:var(--muted);font-size:0.9rem}
 
-    .controls{display:flex;gap:10px;align-items:center}
-    .btn{
-      background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);
-      padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;
-      display:inline-flex;gap:8px;align-items:center;
-    }
-    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;color:white;box-shadow:0 8px 30px rgba(6,182,212,0.08)}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text);cursor:pointer;min-height:var(--btn-size);font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:0;box-shadow:0 10px 30px rgba(6,182,212,0.06)}
+    .btn.icon{padding:10px;border-radius:14px;min-width:var(--btn-size);min-height:var(--btn-size)}
     .btn:active{transform:translateY(1px)}
-    .small{padding:6px 10px;font-size:0.92rem}
 
-    /* dropzone */
-    .dropzone{
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-      border-radius:var(--radius);
-      padding:14px;
-      border:1px dashed rgba(255,255,255,0.05);
-      display:flex;
-      align-items:center;
-      gap:12px;
-      transition:box-shadow .25s, transform .12s;
-    }
-    .dropzone.dragover{box-shadow:0 10px 30px rgba(6,182,212,0.08);transform:translateY(-3px)}
-    .dz-text{color:var(--muted)}
+    .dropzone{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);transition:transform .12s,box-shadow .18s}
+    .dropzone.dragover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(6,182,212,0.08)}
+    .dz-left{display:flex;flex-direction:column;gap:6px}
+    .dz-title{font-weight:800}
+    .dz-sub{color:var(--muted);font-size:0.95rem}
+
+    .statusbar{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:0.95rem}
 
     /* gallery */
-    .gallery{
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
-      gap:12px;
-    }
-    .thumb{
-      background:var(--glass);
-      border-radius:12px;
-      overflow:hidden;
-      position:relative;
-      min-height:120px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      transition:transform .25s, box-shadow .25s, opacity .28s;
-      cursor:zoom-in;
-    }
-    .thumb img, .thumb video{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center}
-    .thumb:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
-    .thumb .meta{
-      position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:999px;font-size:0.82rem;color:var(--text)
-    }
-    .thumb .actions{
-      position:absolute;right:8px;top:8px;display:flex;gap:8px;
-    }
-    .icon-btn{background:rgba(0,0,0,0.35);border-radius:10px;padding:6px;cursor:pointer;color:var(--text);border:0}
+    .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:start}
+    .thumb{border-radius:12px;overflow:hidden;position:relative;background:var(--glass);min-height:110px;display:flex;align-items:center;justify-content:center;cursor:zoom-in;touch-action:manipulation;transition:transform .22s,box-shadow .22s}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.36);padding:6px 8px;border-radius:999px;color:var(--text);font-size:0.78rem}
+    .actions{position:absolute;right:8px;top:8px;display:flex;gap:8px}
+    .icon-btn{background:rgba(0,0,0,0.36);border:0;color:var(--text);padding:8px;border-radius:10px;cursor:pointer;font-size:14px;min-width:40px;min-height:40px}
 
-    /* modal viewer */
-    .modal{
-      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
-      background:rgba(2,6,23,0.8);backdrop-filter:blur(6px);z-index:60;padding:18px;opacity:0;pointer-events:none;transition:opacity .22s;
-    }
-    .modal.open{opacity:1;pointer-events:auto}
-    .viewer{
-      max-width:100%;max-height:100%;border-radius:12px;overflow:hidden;position:relative;background:#000;
-      display:flex;align-items:center;justify-content:center;
-    }
-    .viewer img, .viewer video{max-width:100%;max-height:100%;object-fit:contain;display:block}
-    .viewer video{background:#000}
-    .viewer .nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:18px;pointer-events:none}
+    /* viewer */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 12px;z-index:80;pointer-events:none;opacity:0;background:linear-gradient(rgba(2,6,23,0.85), rgba(2,6,23,0.95));transition:opacity .18s}
+    .modal.open{pointer-events:auto;opacity:1}
+    .viewer{width:100%;max-width:1100px;height:calc(100vh - 80px);max-height:100%;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:#000}
+    .viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block;touch-action:pinch-zoom}
+    .topbar{position:absolute;left:12px;top:12px;display:flex;gap:8px}
+    .bottombar{position:absolute;left:12px;bottom:12px;display:flex;gap:10px}
+    .nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;pointer-events:none}
     .nav button{pointer-events:auto}
 
-    .viewer .topbar{position:absolute;left:18px;top:18px;display:flex;gap:8px;align-items:center}
-    .viewer .bottombar{position:absolute;left:18px;bottom:18px;display:flex;gap:10px;align-items:center}
+    .empty{padding:28px;border-radius:12px;text-align:center;color:var(--muted);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
 
-    /* small */
-    .muted{color:var(--muted)}
-    .empty{padding:32px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);text-align:center;color:var(--muted)}
+    /* progress */
+    .progress-wrap{position:relative;height:8px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-left:8px;flex:1}
+    .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .18s}
 
-    /* animations and media */
     @media (prefers-reduced-motion: no-preference){
-      .thumb{transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s}
-      .viewer img, .viewer video{animation:fadeIn .38s ease}
-      @keyframes fadeIn{from{opacity:.3;transform:scale(.98)} to{opacity:1;transform:scale(1)}}
+      .thumb img{transition:transform .28s cubic-bezier(.2,.9,.2,1)}
+      .viewer img{animation:fadeIn .32s ease}
+      @keyframes fadeIn{from{opacity:.2;transform:scale(.995)}to{opacity:1;transform:scale(1)}}
     }
 
-    @media (max-width:720px){
-      .wrap{padding:6px}
-      .title{font-size:1.05rem}
-      .dropzone{padding:12px;flex-direction:column;align-items:flex-start}
-      .gallery{grid-template-columns:repeat(auto-fit, minmax(140px,1fr))}
-      .btn{padding:8px 10px}
+    @media (max-width:900px){
+      .gallery{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
     }
-
-    footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:0.9rem;margin-top:6px}
+    @media (max-width:560px){
+      .title{font-size:1rem}
+      .btn{padding:10px 12px;font-size:15px}
+      .gallery{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+      .thumb{min-height:140px}
+      .viewer{height:calc(100vh - 40px)}
+    }
   </style>
 </head>
 <body>
@@ -160,54 +102,61 @@
         <div class="logo" aria-hidden="true">AM</div>
         <div>
           <div class="title">arafat-memories</div>
-          <div class="subtitle">Фото и видео альбом — сохраняй и смотри воспоминания</div>
+          <div class="subtitle">Фотоальбом — много фотографий, быстрая галерея</div>
         </div>
       </div>
 
       <div class="controls" role="toolbar" aria-label="Controls">
-        <button id="importBtn" class="btn small">Загрузить</button>
-        <input id="fileInput" type="file" accept="image/*,video/*" multiple style="display:none" />
-        <button id="downloadAll" class="btn small">Скачать всё</button>
-        <button id="clearAll" class="btn small">Удалить всё</button>
+        <button id="importBtn" class="btn primary" title="Загрузить изображения">Загрузить</button>
+        <input id="fileInput" type="file" accept="image/*" multiple style="display:none" />
+        <button id="downloadAll" class="btn" title="Скачать все (последовательно)">Скачать всё</button>
+        <button id="clearAll" class="btn" title="Удалить всё">Удалить всё</button>
       </div>
     </header>
 
-    <div id="dropzone" class="dropzone" aria-label="Dropzone">
-      <div style="flex:1">
-        <div style="font-weight:700">Перетащите фото или видео сюда или нажмите «Загрузить»</div>
-        <div class="dz-text muted">Поддерживается drag&drop, вставка из буфера (Ctrl+V) и обычный выбор файлов</div>
+    <div id="dropzone" class="dropzone" aria-label="Область перетаскивания">
+      <div class="dz-left">
+        <div class="dz-title">Перетащите фото сюда или нажмите «Загрузить»</div>
+        <div class="dz-sub">Поддерживаются drag&drop и вставка (Ctrl+V). Изображения автоматически оптимизируются для экономии места.</div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button id="pasteHelp" class="btn">Как вставить</button>
+      <div style="display:flex;flex-direction:column;min-width:260px;align-items:flex-end">
+        <div class="statusbar">
+          <div id="countInfo">Фото: 0</div>
+          <div class="progress-wrap" title="Прогресс загрузки" style="display:none">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+        <button id="pasteHelp" class="btn" style="margin-top:8px">Как вставить</button>
       </div>
     </div>
 
     <section aria-labelledby="galleryTitle">
-      <h2 id="galleryTitle" style="margin:6px 0 10px 0">Галерея</h2>
-      <div id="gallery" class="gallery" role="list"></div>
-      <div id="empty" class="empty muted" style="display:none">Галерея пуста — добавьте фото или видео</div>
+      <h2 id="galleryTitle" style="margin:6px 0 8px 0">Галерея</h2>
+      <div id="gallery" class="gallery" role="list" aria-live="polite"></div>
+      <div id="empty" class="empty" style="display:none">Галерея пуста — добавьте фото</div>
+      <div style="display:flex;justify-content:center;margin-top:10px">
+        <button id="loadMore" class="btn" style="display:none">Ещё</button>
+      </div>
     </section>
 
-    <footer>
+    <footer style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted)">
       <div>© <span id="year"></span> arafat-memories</div>
-      <div class="muted">Работает офлайн в этом браузере</div>
+      <div id="storageInfo" class="muted">Место: —</div>
     </footer>
   </div>
 
-  <!-- Modal Viewer -->
+  <!-- Modal viewer -->
   <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="viewer" role="document">
       <div class="topbar">
-        <button id="closeModal" class="btn small">Закрыть</button>
+        <button id="closeModal" class="btn icon" aria-label="Закрыть">✕</button>
       </div>
       <div class="nav">
-        <button id="prevBtn" class="btn">◀</button>
-        <button id="nextBtn" class="btn">▶</button>
+        <button id="prevBtn" class="btn icon" aria-label="Пред.">◀</button>
+        <button id="nextBtn" class="btn icon" aria-label="След.">▶</button>
       </div>
 
-      <!-- Both elements exist; we toggle visibility depending on type -->
-      <img id="viewImg" src="" alt="Медиа" style="display:none" />
-      <video id="viewVideo" controls playsinline style="display:none;background:#000"></video>
+      <img id="viewImg" src="" alt="Фото" />
 
       <div class="bottombar">
         <button id="downloadBtn" class="btn">Скачать</button>
@@ -218,78 +167,128 @@
   </div>
 
   <script>
-    // IndexedDB setup (single store for images and videos)
+    // Config
     const DB_NAME = 'am-db';
-    const STORE = 'media';
-    let dbPromise = null;
+    const STORE = 'photos';
+    const batchSize = 30;        // items per batch load in gallery
+    const thumbMax = 360;       // px
+    const fullMax = 1400;       // px
+    const jpegQuality = 0.84;   // for resized full images
 
-    function openDB(){
+    // IndexedDB open + create index
+    let db = null;
+    async function openDB(){
+      if(db) return db;
       return new Promise((res, rej) => {
-        if(dbPromise) return res(dbPromise);
-        const req = indexedDB.open(DB_NAME, 1);
+        const req = indexedDB.open(DB_NAME, 2);
         req.onupgradeneeded = e => {
-          const db = e.target.result;
-          if(!db.objectStoreNames.contains(STORE)){
-            db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          const d = e.target.result;
+          if(!d.objectStoreNames.contains(STORE)){
+            const store = d.createObjectStore(STORE, { keyPath:'id', autoIncrement:true });
+            store.createIndex('by_created', 'created');
+          } else {
+            const store = req.transaction.objectStore(STORE);
+            if(!store.indexNames.contains('by_created')){
+              try { store.createIndex('by_created', 'created'); } catch(e){}
+            }
           }
         };
-        req.onsuccess = e => { dbPromise = e.target.result; res(dbPromise); };
+        req.onsuccess = e => { db = e.target.result; res(db); };
         req.onerror = e => rej(e.target.error);
       });
     }
 
-    async function addFileToDB(file){
-      const db = await openDB();
+    // Utilities: resize image to max dimension and return Blob/File
+    async function resizeImage(file, maxDim, mime='image/jpeg', quality=jpegQuality){
+      // if small enough return original
+      if(file.size <= 200*1024 && maxDim >= 1200) return file;
+      try {
+        const bitmap = await createImageBitmap(file);
+        let { width, height } = bitmap;
+        const scale = Math.min(1, maxDim / Math.max(width, height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const ctx = canvas.getContext('2d');
+        // draw with smoothing
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality));
+        // ensure filename has ext
+        const fname = file.name && /\./.test(file.name) ? file.name : (Date.now() + '.jpg');
+        return new File([blob], fname, { type: mime });
+      } catch(err){
+        console.warn('Resize failed, returning original', err);
+        return file;
+      }
+    }
+
+    // Add photo: store both thumbBlob and fullBlob (optimized)
+    async function addPhotoPair(file){
+      const full = await resizeImage(file, fullMax, 'image/jpeg', jpegQuality);
+      const thumb = await resizeImage(file, thumbMax, 'image/jpeg', 0.75);
+      const database = await openDB();
       return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, 'readwrite');
+        const tx = database.transaction(STORE, 'readwrite');
         const store = tx.objectStore(STORE);
-        const item = { blob: file, name: file.name || ('media_' + Date.now()), created: Date.now(), type: file.type || '' };
-        const req = store.add(item);
+        const obj = { name: file.name || ('photo_' + Date.now()), created: Date.now(), full: full, thumb: thumb };
+        const req = store.add(obj);
         req.onsuccess = () => res(req.result);
         req.onerror = e => rej(e.target.error);
       });
     }
 
-    async function getAll(){
-      const db = await openDB();
+    // Cursor batch loader: loads 'limit' items older than optional lastCreated (descending order)
+    async function loadBatch(limit = batchSize, lastCreatedExclusive = null){
+      const database = await openDB();
       return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, 'readonly');
+        const tx = database.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const idx = store.index('by_created');
+        const range = lastCreatedExclusive ? IDBKeyRange.upperBound(lastCreatedExclusive, true) : null;
+        const cursorReq = idx.openCursor(range, 'prev');
+        const results = [];
+        cursorReq.onsuccess = e => {
+          const cursor = e.target.result;
+          if(cursor && results.length < limit){
+            results.push(cursor.value);
+            cursor.continue();
+          } else {
+            res(results);
+          }
+        };
+        cursorReq.onerror = e => rej(e.target.error);
+      });
+    }
+
+    async function deleteById(id){ const database = await openDB(); return new Promise((res, rej)=>{
+      const tx = database.transaction(STORE,'readwrite'); const store = tx.objectStore(STORE); const req = store.delete(id);
+      req.onsuccess = ()=>res(); req.onerror = e=>rej(e.target.error);
+    }); }
+
+    async function clearAll(){ const database = await openDB(); return new Promise((res, rej)=> {
+      const tx = database.transaction(STORE,'readwrite'); const store = tx.objectStore(STORE); const req = store.clear();
+      req.onsuccess = ()=>res(); req.onerror = e=>rej(e.target.error);
+    }); }
+
+    // Count items and estimate storage
+    async function getStats(){
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE,'readonly');
         const store = tx.objectStore(STORE);
         const req = store.getAll();
-        req.onsuccess = () => res(req.result);
-        req.onerror = e => rej(e.target.error);
-      });
-    }
-
-    async function getById(id){
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, 'readonly');
-        const store = tx.objectStore(STORE);
-        const req = store.get(id);
-        req.onsuccess = () => res(req.result);
-        req.onerror = e => rej(e.target.error);
-      });
-    }
-
-    async function delById(id){
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, 'readwrite');
-        const store = tx.objectStore(STORE);
-        const req = store.delete(id);
-        req.onsuccess = () => res();
-        req.onerror = e => rej(e.target.error);
-      });
-    }
-
-    async function clearAll(){
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, 'readwrite');
-        const store = tx.objectStore(STORE);
-        const req = store.clear();
-        req.onsuccess = () => res();
+        req.onsuccess = async e => {
+          const arr = e.target.result || [];
+          let total = 0;
+          for(const it of arr){
+            if(it.thumb && it.thumb.size) total += it.thumb.size;
+            if(it.full && it.full.size) total += it.full.size;
+          }
+          res({count: arr.length, bytes: total});
+        };
         req.onerror = e => rej(e.target.error);
       });
     }
@@ -303,7 +302,6 @@
     const yearSpan = document.getElementById('year');
     const modal = document.getElementById('modal');
     const viewImg = document.getElementById('viewImg');
-    const viewVideo = document.getElementById('viewVideo');
     const closeModal = document.getElementById('closeModal');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -312,22 +310,31 @@
     const shareBtn = document.getElementById('shareBtn');
     const downloadAllBtn = document.getElementById('downloadAll');
     const clearAllBtn = document.getElementById('clearAll');
+    const progressBar = document.getElementById('progressBar');
+    const progressWrap = document.querySelector('.progress-wrap');
+    const countInfo = document.getElementById('countInfo');
+    const loadMoreBtn = document.getElementById('loadMore');
+    const storageInfo = document.getElementById('storageInfo');
+    const pasteHelp = document.getElementById('pasteHelp');
 
-    let items = []; // loaded items
-    let currentIndex = -1;
-    let currentList = [];
-    let currentObjectURL = null;
+    let loadedItems = [];     // currently loaded (in-memory metadata, not huge blobs)
+    let lastCreated = null;   // timestamp marker for next batch (exclusive)
+    let loadingMore = false;
+    let viewerList = [];      // list used in viewer navigation
+    let viewerIndex = -1;
+    let currentFullURL = null;
 
     yearSpan.textContent = new Date().getFullYear();
 
+    // Import handlers
     importBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', async e => {
-      const files = Array.from(e.target.files || []);
-      await handleFiles(files);
+      const files = Array.from(e.target.files || []).filter(f => f.type && f.type.startsWith('image/'));
+      await addFilesMass(files);
       fileInput.value = '';
     });
 
-    // drag & drop
+    // drag&drop
     ['dragenter','dragover'].forEach(n => {
       dropzone.addEventListener(n, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); });
     });
@@ -336,157 +343,408 @@
     });
     dropzone.addEventListener('drop', async e => {
       const dt = e.dataTransfer;
-      const files = Array.from(dt.files || []).filter(f => (f.type && (f.type.startsWith('image/') || f.type.startsWith('video/'))));
-      await handleFiles(files);
+      const files = Array.from(dt.files || []).filter(f => f.type && f.type.startsWith('image/'));
+      await addFilesMass(files);
     });
 
-    // paste (supports images and potentially video files copied as files)
+    // paste
     window.addEventListener('paste', async e => {
-      const itemsArr = Array.from(e.clipboardData.items || []);
-      const files = itemsArr.map(i => i.getAsFile()).filter(Boolean).filter(f => f.type && (f.type.startsWith('image/') || f.type.startsWith('video/')));
-      if(files.length) await handleFiles(files);
+      if(!e.clipboardData) return;
+      const items = Array.from(e.clipboardData.items || []);
+      const files = items.map(i => i.getAsFile()).filter(Boolean).filter(f => f.type && f.type.startsWith('image/'));
+      if(files.length) await addFilesMass(files);
     });
 
-    document.getElementById('pasteHelp').addEventListener('click', () => {
-      alert('Вы можете вставить изображение или видео из буфера (Ctrl+V / Вставить), перетащить сюда файл или нажать "Загрузить" и выбрать файлы.');
+    pasteHelp.addEventListener('click', () => {
+      alert('Вставьте изображение из буфера (Ctrl+V / Вставить), перетащите файл сюда или нажмите «Загрузить». Большие изображения будут автоматически оптимизированы.');
     });
 
-    async function handleFiles(files){
-      if(!files.length) return;
-      for(const f of files){
-        // For very large videos, browser may limit IndexedDB size — consider server upload if needed.
-        await addFileToDB(f);
+    // Add many files with progress
+    async function addFilesMass(files){
+      if(!files || files.length === 0) return;
+      progressWrap.style.display = '';
+      progressBar.style.width = '0%';
+      try {
+        let added = 0;
+        for(const f of files){
+          // resize + thumb + store
+          await addPhotoPair(f);
+          added++;
+          progressBar.style.width = `${Math.round((added/files.length)*100)}%`;
+        }
+        // refresh stats and reload first batches
+        await resetAndReload();
+        await updateStats();
+      } catch(err){
+        console.error('addFilesMass error', err);
+        alert('Ошибка при загрузке: ' + (err.message || err));
+      } finally {
+        setTimeout(()=>{ progressWrap.style.display = 'none'; progressBar.style.width = '0%'; }, 600);
       }
-      await reload();
-      gallery.lastElementChild?.scrollIntoView({behavior:'smooth', block:'center'});
     }
 
-    // render gallery
-    async function reload(){
-      items = await getAll();
-      renderGallery();
-    }
-
-    function renderGallery(){
+    // Reset pagination and load first batch
+    async function resetAndReload(){
+      loadedItems = [];
+      lastCreated = null;
       gallery.innerHTML = '';
-      if(!items || items.length === 0){
-        empty.style.display = '';
+      await loadMore(); // loads first batch
+    }
+
+    // Load next batch and render thumbnails (batchSize)
+    async function loadMore(){
+      if(loadingMore) return;
+      loadingMore = true;
+      loadMoreBtn.style.display = 'none';
+      const batch = await loadBatch(batchSize, lastCreated);
+      if(!batch || batch.length === 0){
+        loadingMore = false;
+        // show "no more" state: nothing to add
         return;
-      } else {
-        empty.style.display = 'none';
       }
-      // show newest first
-      items.sort((a,b)=>b.created - a.created);
-      items.forEach((it) => {
-        const url = URL.createObjectURL(it.blob);
-        const el = document.createElement('div');
-        el.className = 'thumb';
-        el.setAttribute('role','listitem');
+      // append to loadedItems and render thumbnails
+      for(const it of batch){
+        loadedItems.push({ id: it.id, name: it.name, created: it.created });
+        renderThumb(it);
+      }
+      // update lastCreated to last item of batch (oldest)
+      lastCreated = batch[batch.length - 1].created;
+      // show load more if likely more exist
+      // do a quick check: try to open one more cursor beyond lastCreated
+      const moreExists = await checkMoreExists(lastCreated);
+      loadMoreBtn.style.display = moreExists ? '' : 'none';
+      loadingMore = false;
+      await updateStats();
+    }
 
-        // differentiate image / video
-        if(it.type && it.type.startsWith('video/')){
-          el.innerHTML = `
-            <video src="${url}" muted playsinline preload="metadata"></video>
-            <div class="meta">${new Date(it.created).toLocaleString()}</div>
-            <div class="actions">
-              <button class="icon-btn" data-action="view" title="Открыть">▶</button>
-              <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
-              <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
-            </div>
-          `;
-        } else {
-          el.innerHTML = `
-            <img src="${url}" alt="${escapeHtml(it.name)}" loading="lazy" />
-            <div class="meta">${new Date(it.created).toLocaleString()}</div>
-            <div class="actions">
-              <button class="icon-btn" data-action="view" title="Открыть">🔍</button>
-              <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
-              <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
-            </div>
-          `;
-        }
-
-        // handlers
-        el.querySelector('[data-action="view"]').addEventListener('click', () => openViewerById(it.id));
-        el.querySelector('[data-action="download"]').addEventListener('click', () => downloadItem(it.id));
-        el.querySelector('[data-action="delete"]').addEventListener('click', async () => {
-          if(confirm('Удалить этот файл?')){ await delById(it.id); await reload(); }
-        });
-
-        const mediaEl = el.querySelector('img') || el.querySelector('video');
-        if(mediaEl){
-          mediaEl.addEventListener('click', () => openViewerById(it.id));
-        }
-
-        gallery.appendChild(el);
-
-        // revoke URL after a while to free memory (thumbnails still displayed because src kept)
-        setTimeout(()=> URL.revokeObjectURL(url), 60000);
+    // Check more exists
+    async function checkMoreExists(lastCreatedExclusive){
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const idx = store.index('by_created');
+        const range = IDBKeyRange.upperBound(lastCreatedExclusive, true);
+        const cursorReq = idx.openCursor(range, 'prev');
+        let count = 0;
+        cursorReq.onsuccess = e => {
+          const cursor = e.target.result;
+          if(cursor){
+            // if cursor.value.created < lastCreatedExclusive or first item equals lastCreatedExclusive but we used exclusive bound
+            res(true);
+          } else res(false);
+        };
+        cursorReq.onerror = e => rej(e.target.error);
       });
     }
 
-    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    // Render a thumb item (thumb blob must be read from DB)
+    async function renderThumb(item){
+      // item: full DB object with thumb blob present
+      // create element
+      const el = document.createElement('div');
+      el.className = 'thumb';
+      el.setAttribute('role','listitem');
+      // create img url asynchronously
+      const thumbURL = URL.createObjectURL(item.thumb);
+      el.innerHTML = `
+        <img src="${thumbURL}" alt="${escapeHtml(item.name || 'Фото')}" loading="lazy" />
+        <div class="meta">${new Date(item.created).toLocaleDateString()}</div>
+        <div class="actions">
+          <button class="icon-btn" data-action="view" title="Открыть">🔍</button>
+          <button class="icon-btn" data-action="download" title="Скачать">⬇️</button>
+          <button class="icon-btn" data-action="delete" title="Удалить">🗑️</button>
+        </div>
+      `;
+      gallery.appendChild(el);
+      // attach handlers
+      el.querySelector('[data-action="view"]').addEventListener('click', () => openViewer(item.id));
+      el.querySelector('[data-action="download"]').addEventListener('click', () => downloadById(item.id));
+      el.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+        if(confirm('Удалить это фото?')){ await deleteById(item.id); await refreshAfterDeletion(); }
+      });
+      el.querySelector('img').addEventListener('click', () => openViewer(item.id));
+      // revoke thumb URL after some time to save memory
+      setTimeout(()=> { try { URL.revokeObjectURL(thumbURL); } catch(e){} }, 60000);
+    }
 
-    // viewer logic (handles both image and video)
-    async function openViewerById(id){
-      const list = items.slice().sort((a,b)=>b.created-a.created);
-      currentIndex = list.findIndex(i => i.id === id);
-      if(currentIndex === -1) return;
-      currentList = list;
-      await showAtIndex(currentList, currentIndex);
+    // Open viewer: load full blob URL for given id and prepare navigation list
+    async function openViewer(id){
+      // build viewerList from loadedItems (ids)
+      viewerList = loadedItems.map(x => x.id);
+      // if id is not in loadedItems (older items not loaded), fetch surrounding items for navigation
+      if(!viewerList.includes(id)){
+        // load a small page around this id using DB query
+        const surrounding = await getSurrounding(id, 50); // load 50 around
+        viewerList = surrounding.map(x=>x.id);
+      }
+      viewerIndex = viewerList.indexOf(id);
+      await showViewerAtIndex(viewerIndex);
       modal.classList.add('open');
       modal.setAttribute('aria-hidden','false');
+      document.documentElement.style.overflow = 'hidden';
     }
 
-    async function showAtIndex(list, idx){
-      const item = list[idx];
-      if(!item) return;
-      // revoke previous objectURL
-      if(currentObjectURL){ URL.revokeObjectURL(currentObjectURL); currentObjectURL = null; }
-      const blob = item.blob;
-      const url = URL.createObjectURL(blob);
-      currentObjectURL = url;
-      viewImg.style.display = 'none';
-      viewVideo.style.display = 'none';
-      viewImg.src = '';
-      viewVideo.pause();
-      viewVideo.removeAttribute('src');
-
-      if(item.type && item.type.startsWith('video/')){
-        viewVideo.src = url;
-        viewVideo.style.display = '';
-        viewVideo.currentTime = 0;
-        // autoplay on open for convenience (muted autoplay allowed on many browsers), do not force sound
-        viewVideo.muted = false;
-        viewVideo.play().catch(()=>{ /* play may be blocked; user can press play */ });
-        viewVideo.dataset.id = item.id;
-      } else {
-        viewImg.src = url;
-        viewImg.style.display = '';
-        viewImg.dataset.id = item.id;
-      }
+    async function getSurrounding(id, limit){
+      // fetch items by created descending and return limit items around the item with this id
+      // simplest: return first 'limit' newest items (we only need navigation)
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const idx = store.index('by_created');
+        const cursorReq = idx.openCursor(null, 'prev');
+        const arr = [];
+        cursorReq.onsuccess = e => {
+          const cursor = e.target.result;
+          if(cursor && arr.length < limit){
+            arr.push(cursor.value);
+            cursor.continue();
+          } else {
+            res(arr);
+          }
+        };
+        cursorReq.onerror = e => rej(e.target.error);
+      });
     }
 
+    // Show full image in viewer by viewerIndex
+    async function showViewerAtIndex(idx){
+      if(idx < 0 || idx >= viewerList.length) return;
+      const id = viewerList[idx];
+      const dbobj = await getById(id);
+      if(!dbobj) return;
+      // revoke previous full url
+      if(currentFullURL){ try{ URL.revokeObjectURL(currentFullURL); }catch(e){} currentFullURL = null; }
+      currentFullURL = URL.createObjectURL(dbobj.full);
+      viewImg.src = currentFullURL;
+      viewImg.dataset.id = dbobj.id;
+    }
+
+    async function getById(id){
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE,'readonly'); const store = tx.objectStore(STORE);
+        const req = store.get(id);
+        req.onsuccess = e => res(e.target.result);
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    // Navigation
+    prevBtn.addEventListener('click', () => { navigate(-1); });
+    nextBtn.addEventListener('click', () => { navigate(1); });
+    function navigate(dir){
+      if(viewerList.length === 0) return;
+      viewerIndex = (viewerIndex + dir + viewerList.length) % viewerList.length;
+      showViewerAtIndex(viewerIndex);
+    }
+
+    // close viewer
     closeModal.addEventListener('click', closeViewer);
     modal.addEventListener('click', e => { if(e.target === modal) closeViewer(); });
-    function closeViewer(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); 
-      viewImg.src=''; 
-      if(viewVideo){
-        try{ viewVideo.pause(); viewVideo.removeAttribute('src'); } catch(e){}
+    function closeViewer(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      viewImg.src = '';
+      if(currentFullURL){ try{ URL.revokeObjectURL(currentFullURL); } catch(e){} currentFullURL = null; }
+      viewerList = []; viewerIndex = -1;
+      document.documentElement.style.overflow = '';
+    }
+
+    // download by id
+    async function downloadById(id){
+      const obj = await getById(id);
+      if(!obj) return;
+      const url = URL.createObjectURL(obj.full);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = obj.name || ('photo_' + id + '.jpg');
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // delete / refresh
+    async function refreshAfterDeletion(){
+      // simple behavior: reset pagination and reload first batches for simplicity
+      loadedItems = [];
+      lastCreated = null;
+      gallery.innerHTML = '';
+      await loadMore();
+      await updateStats();
+    }
+
+    // download all sequential
+    downloadAllBtn.addEventListener('click', async () => {
+      if(!confirm('Скачать все изображения по очереди?')) return;
+      // get all items newest first
+      const database = await openDB();
+      const all = await new Promise((res, rej) => {
+        const tx = database.transaction(STORE,'readonly'); const store = tx.objectStore(STORE); const idx = store.index('by_created');
+        const arr = []; const req = idx.openCursor(null,'prev');
+        req.onsuccess = e => {
+          const cur = e.target.result;
+          if(cur){ arr.push(cur.value); cur.continue(); } else res(arr);
+        };
+        req.onerror = e => rej(e.target.error);
+      });
+      for(const it of all){
+        const url = URL.createObjectURL(it.full);
+        const a = document.createElement('a'); a.href = url;
+        a.download = it.name || ('photo_'+it.id+'.jpg'); document.body.appendChild(a);
+        a.click(); a.remove(); URL.revokeObjectURL(url);
+        await new Promise(r => setTimeout(r, 450));
       }
-      if(currentObjectURL){ URL.revokeObjectURL(currentObjectURL); currentObjectURL=null; }
-      currentIndex=-1; 
+    });
+
+    // clear all
+    clearAllBtn.addEventListener('click', async () => {
+      if(!confirm('Удалить все фото из этого браузера?')) return;
+      await clearAll();
+      loadedItems = []; gallery.innerHTML = '';
+      lastCreated = null;
+      await updateStats();
+    });
+
+    // delete current in viewer
+    deleteBtn.addEventListener('click', async () => {
+      const id = parseInt(viewImg.dataset.id, 10);
+      if(isNaN(id)) return;
+      if(!confirm('Удалить это фото?')) return;
+      await deleteById(id);
+      closeViewer();
+      await refreshAfterDeletion();
+    });
+
+    // share current (Web Share API)
+    shareBtn.addEventListener('click', async () => {
+      const id = parseInt(viewImg.dataset.id, 10);
+      if(isNaN(id)) return;
+      const obj = await getById(id);
+      if(!obj) return;
+      try {
+        const file = new File([obj.full], obj.name || 'photo.jpg', { type: 'image/jpeg' });
+        if(navigator.canShare && navigator.canShare({ files: [file] })){
+          await navigator.share({ files: [file], title: 'arafat-memories', text: 'Фото' });
+        } else if(navigator.share){
+          await navigator.share({ title: 'arafat-memories', text: 'Фото сохранено в arafat-memories' });
+        } else {
+          alert('Поделиться не поддерживается в этом браузере.');
+        }
+      } catch(err){
+        console.error(err);
+        alert('Ошибка при попытке поделиться: ' + (err.message || err));
+      }
+    });
+
+    // helper: get all photos (metadata) - used for stats maybe
+    async function getAllMeta(){
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE,'readonly'); const store = tx.objectStore(STORE); const req = store.getAll();
+        req.onsuccess = e => res(e.target.result || []); req.onerror = e => rej(e.target.error);
+      });
     }
 
-    prevBtn.addEventListener('click', () => navigate(-1));
-    nextBtn.addEventListener('click', () => navigate(1));
-    function navigate(dir){
-      if(currentIndex === -1) return;
-      currentIndex = (currentIndex + dir + currentList.length) % currentList.length;
-      showAtIndex(currentList, currentIndex);
+    // Update count and storage info
+    async function updateStats(){
+      const st = await getStats();
+      countInfo.textContent = `Фото: ${st.count}`;
+      storageInfo.textContent = `Место: ${formatBytes(st.bytes)}`;
     }
 
-    // keyboard
+    function formatBytes(bytes){
+      if(bytes === 0) return '0 B';
+      const k = 1024; const sizes = ['B','KB','MB','GB'];
+      const i = Math.floor(Math.log(bytes)/Math.log(k));
+      return parseFloat((bytes / Math.pow(k,i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Escape
+    function escapeHtml(s){ return String(s || '').replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    // get all items (not recommended for huge sets) - used only for stats earlier
+    async function getStats(){
+      const database = await openDB();
+      return new Promise((res, rej) => {
+        const tx = database.transaction(STORE,'readonly'); const store = tx.objectStore(STORE); const req = store.getAll();
+        req.onsuccess = e => {
+          const arr = e.target.result || [];
+          let total = 0;
+          for(const it of arr){
+            if(it.thumb && it.thumb.size) total += it.thumb.size;
+            if(it.full && it.full.size) total += it.full.size;
+          }
+          res({count: arr.length, bytes: total});
+        };
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+
+    // loadBatch wrapper used earlier already defined
+
+    // small helper to retrieve a batch starting after lastCreated
+    // already defined as loadBatch()
+
+    // drag infinite scroll: load more when near bottom of gallery container
+    let galleryObserver = null;
+    function setupInfiniteScroll(){
+      // use intersection observer on "loadMore" button
+      if('IntersectionObserver' in window){
+        galleryObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              if(!loadingMore) loadMore();
+            }
+          });
+        }, {root:null,rootMargin:'200px'});
+        galleryObserver.observe(loadMoreBtn);
+      } else {
+        // fallback: scroll event
+        window.addEventListener('scroll', () => {
+          if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 400){
+            if(!loadingMore) loadMore();
+          }
+        });
+      }
+    }
+
+    // on page load: initial setup
+    (async function init(){
+      await openDB();
+      // load first batch
+      await resetAndReload();
+      await updateStats();
+      setupInfiniteScroll();
+      // show loadMore if more exist
+      const more = await checkMoreExists(lastCreated);
+      loadMoreBtn.style.display = more ? '' : 'none';
+    })();
+
+    loadMoreBtn.addEventListener('click', () => loadMore());
+
+    // small utility: when deleting item externally we need to recalc
+    async function refreshAfterDeletion(){
+      await resetAndReload();
+      await updateStats();
+    }
+
+    // helper: add photo pair defined earlier
+
+    // helper: simple error & quota detection
+    window.addEventListener('error', (e) => {
+      if(e && e.message && /QuotaExceededError|DOMException: QuotaExceededError|NS_ERROR_DOM_QUOTA_REACHED/i.test(e.message)){
+        alert('Место в браузере закончилось. Удалите ненужные фото или экспортируйте их.');
+      }
+    });
+
+    // touch / keyboard nav in viewer
+    let touchStartX = 0;
+    viewImg.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    viewImg.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if(Math.abs(dx) > 50) navigate(dx > 0 ? -1 : 1);
+    });
     window.addEventListener('keydown', e => {
       if(modal.classList.contains('open')){
         if(e.key === 'ArrowLeft') navigate(-1);
@@ -495,112 +753,12 @@
       }
     });
 
-    // touch swipe for image/video container
-    let touchStartX = 0;
-    [viewImg, viewVideo].forEach(el => {
-      el.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-      el.addEventListener('touchend', e => {
-        const dx = (e.changedTouches[0].clientX - touchStartX);
-        if(Math.abs(dx) > 40){
-          navigate(dx > 0 ? -1 : 1);
-        }
-      });
-    });
+    // small helper to get item by id via index lookup (if needed)
+    // (already implemented getById)
 
-    // download single
-    async function downloadItem(id){
-      const it = await getById(id);
-      if(!it) return;
-      const blob = it.blob;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      // try to preserve extension from name; if none, fallback to jpg/mp4
-      let filename = it.name || ('media_' + it.id);
-      if(!/\./.test(filename)){
-        const ext = (it.type && it.type.startsWith('video/')) ? '.mp4' : '.jpg';
-        filename += ext;
-      }
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
+    // For large imports: allow user to cancel? Not implemented now, but progress bar shows progress.
 
-    // modal actions
-    downloadBtn.addEventListener('click', () => {
-      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
-      if(!isNaN(id)) downloadItem(id);
-    });
-    deleteBtn.addEventListener('click', async () => {
-      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
-      if(isNaN(id)) return;
-      if(confirm('Удалить этот файл?')){
-        await delById(id);
-        await reload();
-        closeViewer();
-      }
-    });
-    shareBtn.addEventListener('click', async () => {
-      const id = parseInt((viewImg.dataset.id || viewVideo.dataset.id), 10);
-      if(isNaN(id)) return;
-      const it = await getById(id);
-      if(!it) return;
-      try {
-        const file = new File([it.blob], it.name || (it.type && it.type.startsWith('video/') ? 'video.mp4' : 'image.jpg'), { type: it.blob.type || '' });
-        if(navigator.canShare && navigator.canShare({ files: [file] })){
-          await navigator.share({ files: [file], title: 'arafat-memories', text: 'Медиа из arafat-memories' });
-        } else if(navigator.share){
-          await navigator.share({ title: 'arafat-memories', text: 'Медиа сохранено в arafat-memories' });
-        } else {
-          alert('Поделиться не поддерживается в этом браузере. Используйте скачивание.');
-        }
-      } catch(err){
-        console.error(err);
-        alert('Ошибка при попытке поделиться: ' + (err.message || err));
-      }
-    });
-
-    // download all (sequential)
-    downloadAllBtn.addEventListener('click', async () => {
-      if(!items || items.length===0){ alert('Нет файлов для скачивания'); return; }
-      if(!confirm('Скачать все файлы по очереди? (будут загружаться по одному)')) return;
-      const list = items.slice().sort((a,b)=>b.created-a.created);
-      for(const it of list){
-        await new Promise(r => {
-          const url = URL.createObjectURL(it.blob);
-          const a = document.createElement('a');
-          let filename = it.name || ('media_' + it.id);
-          if(!/\./.test(filename)){
-            const ext = (it.type && it.type.startsWith('video/')) ? '.mp4' : '.jpg';
-            filename += ext;
-          }
-          a.href = url; a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          setTimeout(r, 400);
-        });
-      }
-    });
-
-    clearAllBtn.addEventListener('click', async () => {
-      if(!confirm('Удалить все файлы навсегда из этого браузера?')) return;
-      await clearAll();
-      await reload();
-    });
-
-    // initial load
-    reload();
-
-    // Notes & limitations:
-    // - Videos are stored in IndexedDB like images; very large videos may exhaust browser storage or be slow.
-    // - For long-term/multi-device storage consider adding server upload (Firebase/Supabase/etc.) or ZIP export.
-    // - Web Share API for files works only on supporting platforms (mobile browsers, some desktop).
-    // - If a browser blocks autoplay, user can press Play in the viewer.
-
+    // END of script
   </script>
 </body>
 </html>
